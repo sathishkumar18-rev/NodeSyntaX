@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="classic-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NodeSyntaX</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect width='28' height='28' fill='%23000000'/%3E%3Cg stroke='%2300f078' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.6 14H13.6L18.3 9.43M13.6 14L18.3 18.57'/%3E%3Ccircle cx='7.4' cy='14' r='3.2' fill='%2300f078'/%3E%3Ccircle cx='20.6' cy='7.2' r='3.2' fill='%2300f078'/%3E%3Ccircle cx='20.6' cy='20.8' r='3.2' fill='%2300f078'/%3E%3C/g%3E%3C/svg%3E" />
+    <meta name="description" content="A Node-RED compatible visual flow-based programming IDE with live server execution, built-in core nodes, dashboard widgets, and npm node package support." />
+    <meta property="og:title" content="NodeSyntaX — Visual Flow Programming" />
+    <meta property="og:description" content="A Node-RED compatible visual flow-based programming IDE with live server execution, built-in core nodes, dashboard widgets, and npm node package support." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      @keyframes nc-initial-fill {
+        0% { width: 6%; }
+        100% { width: 28%; }
+      }
+      @keyframes nc-cursor-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+      }
+    </style>
+  </head>
+  <body style="margin:0;background:#000000;">
+    <div id="root">
+      <div style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#000000;color:#f3f4f6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;user-select:none;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <svg width="38" height="38" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" fill="#000000" />
+            <g stroke="#00f078" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.6 14H13.6L18.3 9.43M13.6 14L18.3 18.57" />
+              <circle cx="7.4" cy="14" r="3.2" fill="#00f078" />
+              <circle cx="20.6" cy="7.2" r="3.2" fill="#00f078" />
+              <circle cx="20.6" cy="20.8" r="3.2" fill="#00f078" />
+            </g>
+          </svg>
+          <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;">Node<span style="color:#1de982;">SyntaX</span></span>
+        </div>
+        <div style="width:min(380px,86vw);position:relative;">
+          <div style="font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:19px;letter-spacing:0.06em;line-height:1;color:#00f078;margin:0 0 2px -5px;text-transform:uppercase;animation:nc-cursor-pulse 1.6s ease-in-out infinite;">
+            LOADING...
+          </div>
+          <div style="width:22px;height:7px;border-top:1.5px solid #00f078;border-left:1.5px solid #00f078;margin-bottom:8px;"></div>
+          <div style="width:100%;height:15px;background:#0e1318;overflow:hidden;position:relative;">
+            <div style="height:100%;width:28%;background:#00f078;animation:nc-initial-fill 0.6s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
+          </div>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#10b981;padding-bottom:3px;">Starting runtime...</span>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;">
+              <div style="width:22px;height:7px;border-bottom:1.5px solid #00f078;border-right:1.5px solid #00f078;margin-bottom:3px;"></div>
+              <div style="font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;color:#00f078;line-height:1;font-variant-numeric:tabular-nums;">
+                <span style="font-size:24px;letter-spacing:0.02em;">28</span><span style="font-size:13px;margin-left:1px;">%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

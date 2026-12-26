@@ -1,0 +1,563 @@
+[
+  {
+    "id": "tab_telemetry",
+    "type": "tab",
+    "label": "Telemetry Flow",
+    "disabled": false,
+    "info": "Simulates sensor telemetry, branches alerts using a switch node, and feeds the live Dashboard."
+  },
+  {
+    "id": "n_inject_temp",
+    "type": "inject",
+    "z": "tab_telemetry",
+    "name": "INJECT 1",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "once": true,
+    "onceDelay": 0.4,
+    "topic": "sensors/room-1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 160,
+    "wires": [
+      [
+        "n_func_sim"
+      ]
+    ]
+  },
+  {
+    "id": "n_func_sim",
+    "type": "function",
+    "z": "tab_telemetry",
+    "name": "SIMULATE TEMP",
+    "func": "const prev = flow.get('lastTemp') || 24.5;\nconst delta = (Math.random() - 0.46) * 5.2;\nconst temp = Number(Math.max(16, Math.min(42, prev + delta)).toFixed(1));\nflow.set('lastTemp', temp);\nconst count = (flow.get('samples') || 0) + 1;\nflow.set('samples', count);\n\nmsg.payload = temp;\nmsg.meta = { sample: count, unit: '°C', ts: new Date().toISOString() };\nnode.status({\n  fill: temp >= 30 ? 'red' : temp >= 27 ? 'yellow' : 'green',\n  shape: 'dot',\n  text: temp + ' °C (#' + count + ')'\n});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 5,
+    "x": 420,
+    "y": 160,
+    "wires": [
+      [
+        "n_switch_temp",
+        "n_ui_gauge",
+        "n_ui_chart",
+        "n_debug_all"
+      ]
+    ]
+  },
+  {
+    "id": "n_switch_temp",
+    "type": "switch",
+    "z": "tab_telemetry",
+    "name": "SWITCH THRESHOLD",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gte",
+        "v": "30",
+        "vt": "num"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "outputs": 2,
+    "x": 700,
+    "y": 140,
+    "wires": [
+      [
+        "n_tmpl_alert"
+      ],
+      [
+        "n_tmpl_ok"
+      ]
+    ]
+  },
+  {
+    "id": "n_tmpl_alert",
+    "type": "template",
+    "z": "tab_telemetry",
+    "name": "ALERT TEXT",
+    "field": "payload",
+    "output": "str",
+    "template": "High temperature warning: {{payload}} °C on {{topic}}",
+    "x": 980,
+    "y": 100,
+    "wires": [
+      [
+        "n_ui_status",
+        "n_debug_alert"
+      ]
+    ]
+  },
+  {
+    "id": "n_tmpl_ok",
+    "type": "template",
+    "z": "tab_telemetry",
+    "name": "NORMAL TEXT",
+    "field": "payload",
+    "output": "str",
+    "template": "Nominal: {{payload}} °C (sample #{{meta.sample}})",
+    "x": 980,
+    "y": 220,
+    "wires": [
+      [
+        "n_ui_status"
+      ]
+    ]
+  },
+  {
+    "id": "n_ui_gauge",
+    "type": "ui_gauge",
+    "z": "tab_telemetry",
+    "name": "ROOM TEMP",
+    "label": "Room Temperature",
+    "group": "Telemetry",
+    "unit": "°C",
+    "min": 15,
+    "max": 45,
+    "x": 700,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "n_ui_chart",
+    "type": "ui_chart",
+    "z": "tab_telemetry",
+    "name": "TEMP TREND",
+    "label": "Temperature Trend",
+    "group": "Telemetry",
+    "unit": "°C",
+    "x": 700,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "n_debug_all",
+    "type": "debug",
+    "z": "tab_telemetry",
+    "name": "DEBUG LOG",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "full",
+    "x": 700,
+    "y": 600,
+    "wires": []
+  },
+  {
+    "id": "n_ui_status",
+    "type": "ui_text",
+    "z": "tab_telemetry",
+    "name": "SYSTEM STATE",
+    "label": "System State",
+    "group": "Telemetry",
+    "x": 1240,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "n_debug_alert",
+    "type": "debug",
+    "z": "tab_telemetry",
+    "name": "ALERT OUTPUT",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1240,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "n_ui_btn",
+    "type": "ui_button",
+    "z": "tab_telemetry",
+    "name": "SAMPLE NOW",
+    "label": "Sample Sensor Now",
+    "group": "Controls",
+    "payload": "manual-trigger",
+    "payloadType": "str",
+    "topic": "sensors/room-1",
+    "x": 160,
+    "y": 340,
+    "wires": [
+      [
+        "n_func_sim"
+      ]
+    ]
+  },
+  {
+    "id": "n_ui_sw",
+    "type": "ui_switch",
+    "z": "tab_telemetry",
+    "name": "AUTO COOLING",
+    "label": "Auto Cooling Fan",
+    "group": "Controls",
+    "topic": "hvac/cooling",
+    "x": 160,
+    "y": 480,
+    "wires": [
+      [
+        "n_debug_cool"
+      ]
+    ]
+  },
+  {
+    "id": "n_debug_cool",
+    "type": "debug",
+    "z": "tab_telemetry",
+    "name": "COOLING CMD",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 420,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "tab_network",
+    "type": "tab",
+    "label": "HTTP & MQTT",
+    "disabled": false,
+    "info": "Exposes a live HTTP endpoint at GET /http/hello and demonstrates in-process MQTT pub/sub and CSV parsing."
+  },
+  {
+    "id": "n_http_in",
+    "type": "http in",
+    "z": "tab_network",
+    "name": "HTTP GET /hello",
+    "url": "/hello",
+    "method": "get",
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "n_http_tmpl"
+      ]
+    ]
+  },
+  {
+    "id": "n_http_tmpl",
+    "type": "function",
+    "z": "tab_network",
+    "name": "BUILD JSON REPLY",
+    "func": "const name = (msg.req && msg.req.query && msg.req.query.name) || 'World';\nmsg.statusCode = 200;\nmsg.payload = {\n  message: 'Hello ' + name + ' from NodeSyntaX!',\n  timestamp: new Date().toISOString(),\n  samplesSeen: global.get('apiCalls') ? global.get('apiCalls') + 1 : 1\n};\nglobal.set('apiCalls', msg.payload.samplesSeen);\nreturn msg;",
+    "outputs": 1,
+    "x": 420,
+    "y": 120,
+    "wires": [
+      [
+        "n_http_res",
+        "n_http_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "n_http_res",
+    "type": "http response",
+    "z": "tab_network",
+    "name": "SEND 200 JSON",
+    "statusCode": "200",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "x": 700,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "n_http_dbg",
+    "type": "debug",
+    "z": "tab_network",
+    "name": "HTTP HIT",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 700,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "n_mqtt_inj",
+    "type": "inject",
+    "z": "tab_network",
+    "name": "PUBLISH MQTT",
+    "topic": "sensors/lab/humidity",
+    "payload": "{\"humidity\": 54, \"ok\": true}",
+    "payloadType": "json",
+    "once": false,
+    "repeat": "",
+    "x": 160,
+    "y": 340,
+    "wires": [
+      [
+        "n_mqtt_out"
+      ]
+    ]
+  },
+  {
+    "id": "n_mqtt_out",
+    "type": "mqtt out",
+    "z": "tab_network",
+    "name": "MQTT PUBLISH",
+    "topic": "Temperature",
+    "retain": true,
+    "x": 420,
+    "y": 340,
+    "wires": [],
+    "broker": "broker.hivemq.com",
+    "port": 1883
+  },
+  {
+    "id": "n_mqtt_in",
+    "type": "mqtt in",
+    "z": "tab_network",
+    "name": "MQTT SUBSCRIBE",
+    "topic": "sensors/#",
+    "datatype": "json",
+    "x": 160,
+    "y": 520,
+    "wires": [
+      [
+        "n_rbe_mqtt"
+      ]
+    ]
+  },
+  {
+    "id": "n_rbe_mqtt",
+    "type": "rbe",
+    "z": "tab_network",
+    "name": "FILTER UNCHANGED",
+    "func": "rbe",
+    "property": "payload",
+    "septopics": true,
+    "x": 420,
+    "y": 520,
+    "wires": [
+      [
+        "n_mqtt_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "n_mqtt_dbg",
+    "type": "debug",
+    "z": "tab_network",
+    "name": "MQTT RECEIVED",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 700,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "n_file_inj",
+    "type": "inject",
+    "z": "tab_network",
+    "name": "LOAD CSV FILE",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 700,
+    "wires": [
+      [
+        "n_file_read"
+      ]
+    ]
+  },
+  {
+    "id": "n_file_read",
+    "type": "file in",
+    "z": "tab_network",
+    "name": "READ sample.txt",
+    "filename": "sample.txt",
+    "format": "utf8",
+    "x": 420,
+    "y": 700,
+    "wires": [
+      [
+        "n_csv_parse"
+      ]
+    ]
+  },
+  {
+    "id": "n_csv_parse",
+    "type": "csv",
+    "z": "tab_network",
+    "name": "PARSE CSV",
+    "sep": ",",
+    "hdrin": true,
+    "x": 700,
+    "y": 700,
+    "wires": [
+      [
+        "n_csv_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "n_csv_dbg",
+    "type": "debug",
+    "z": "tab_network",
+    "name": "PARSED ROWS",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 960,
+    "y": 700,
+    "wires": []
+  },
+  {
+    "id": "tab_sequences",
+    "type": "tab",
+    "label": "Flow 1",
+    "disabled": false,
+    "info": "Demonstrates split, switch filtering, sorting, and error catching matching the visual block layout."
+  },
+  {
+    "id": "n_seq_inj",
+    "type": "inject",
+    "z": "tab_sequences",
+    "name": "INJECT 6",
+    "payload": "5,3,9,1",
+    "payloadType": "str",
+    "topic": "",
+    "repeat": "",
+    "x": 160,
+    "y": 140,
+    "wires": [
+      [
+        "n_seq_split"
+      ]
+    ]
+  },
+  {
+    "id": "n_seq_split",
+    "type": "split",
+    "z": "tab_sequences",
+    "name": "SPLIT 7",
+    "splt": ",",
+    "arraySplt": 1,
+    "x": 420,
+    "y": 140,
+    "wires": [
+      [
+        "n_seq_switch"
+      ]
+    ]
+  },
+  {
+    "id": "n_seq_switch",
+    "type": "switch",
+    "z": "tab_sequences",
+    "name": "SWITCH 8",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "4",
+        "vt": "num"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "outputs": 2,
+    "x": 700,
+    "y": 180,
+    "wires": [
+      [
+        "n_seq_dbg"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "n_seq_dbg",
+    "type": "debug",
+    "z": "tab_sequences",
+    "name": "DEBUG 9",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 980,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "n_err_inj",
+    "type": "inject",
+    "z": "tab_sequences",
+    "name": "TRIGGER ERROR",
+    "payload": "boom",
+    "payloadType": "str",
+    "x": 160,
+    "y": 380,
+    "wires": [
+      [
+        "n_err_func"
+      ]
+    ]
+  },
+  {
+    "id": "n_err_func",
+    "type": "function",
+    "z": "tab_sequences",
+    "name": "THROW ERROR",
+    "func": "node.error('Simulated validation failure: payload=' + msg.payload, msg);\nreturn null;",
+    "outputs": 1,
+    "x": 420,
+    "y": 380,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "n_catch_all",
+    "type": "catch",
+    "z": "tab_sequences",
+    "name": "CATCH ALL",
+    "uncaught": false,
+    "x": 700,
+    "y": 380,
+    "wires": [
+      [
+        "n_catch_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "n_catch_dbg",
+    "type": "debug",
+    "z": "tab_sequences",
+    "name": "CAUGHT ERROR",
+    "active": true,
+    "tosidebar": true,
+    "complete": "full",
+    "targetType": "full",
+    "x": 980,
+    "y": 380,
+    "wires": []
+  }
+]

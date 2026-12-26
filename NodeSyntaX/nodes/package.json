@@ -1,0 +1,7 @@
+{
+  "name": "nodesyntax-installed-nodes",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Installed npm Node-RED node packages",
+  "dependencies": {}
+}

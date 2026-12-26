@@ -1,0 +1,3 @@
+sensor_id,location,threshold_c
+temp-01,Server Room,28
+temp-02,Greenhouse,32
