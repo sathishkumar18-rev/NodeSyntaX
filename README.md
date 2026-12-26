@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/banner.png" alt="NodeSyntaX — Visual Flow IDE & Industrial Automation Runtime" width="100%" />
+  <img src="docs/screenshots/banner.gif" alt="NodeSyntaX — Visual Flow IDE & Industrial Automation Runtime" width="100%" />
 </p>
 
 <p align="center">
@@ -43,50 +43,50 @@ It is designed to be easy for beginners to understand and powerful enough for re
 
 ---
 
-## Screenshots (Actual App Captures)
+## Screenshots & Animated Demos
 
-All screenshots below were captured directly from the live running **NodeSyntaX** app on `http://localhost:3000`.
+Every visual below is a real animated GIF captured directly from the live running **NodeSyntaX** app on `http://localhost:3000`.
 
 ### 1. Flow Editor, Inline `Show Details` & Live Debug Panel
-Full visual workspace with expanded node categories on the left, **Show Details** enabled on every node, live status badges and wire animations, and real-time JSON output in the **Debug** panel.
+Firing `inject` live with animated green wires, toggling **Show Details** on every node, and streaming real JSON messages into the **Debug** panel.
 
 <p align="center">
-  <img src="docs/screenshots/01-flow-editor.png" alt="NodeSyntaX Flow Editor with Show Details and Live Debug Output" width="100%" />
+  <img src="docs/screenshots/01-flow-editor.gif" alt="NodeSyntaX Flow Editor Animated Demo" width="100%" />
 </p>
 
 ### 2. Grouped Industrial Palette (35 Built-In Nodes)
-All industrial protocol families (**TCP**, **UDP**, **Modbus TCP**, **Modbus RTU**, **SLMP**, **MC Protocol**, **FINS**, **Siemens S7**, **EtherNet/IP**, **CIP**, **CoAP**, **CANbus**, **CANopen**, **OPC UA**, **EtherCAT**, **PROFINET**, **PROFIBUS**) expanded by default with full readable client & server names.
+Scrolling through all industrial protocol families (**TCP**, **UDP**, **Modbus TCP**, **Modbus RTU**, **SLMP**, **MC Protocol**, **FINS**, **Siemens S7**, **EtherNet/IP**, **CIP**, **CoAP**, **CANbus**, **CANopen**, **OPC UA**, **EtherCAT**, **PROFINET**, **PROFIBUS**) expanded by default with full readable client & server names.
 
 <p align="center">
-  <img src="docs/screenshots/02-industrial-palette.png" alt="NodeSyntaX Grouped Industrial Node Palette and Classic Flow View" width="100%" />
+  <img src="docs/screenshots/02-industrial-palette.gif" alt="NodeSyntaX Grouped Industrial Node Palette Animated Demo" width="100%" />
 </p>
 
 ### 3. Built-In Node Help (112 / 112 Docs)
-Searchable in-app documentation for every built-in node — shown here open on **`modbus tcp server`** with inputs, data types, and copyable sample code.
+Searching **`modbus tcp server`**, opening its live documentation, and scrolling through inputs, data types, and copyable sample code.
 
 <p align="center">
-  <img src="docs/screenshots/03-node-help.png" alt="NodeSyntaX Built-In Node Help for Modbus TCP Server" width="100%" />
+  <img src="docs/screenshots/03-node-help.gif" alt="NodeSyntaX Built-In Node Help Animated Demo" width="100%" />
 </p>
 
 ### 4. AI Flow Assistant
-Integrated **AI Chat** panel with prompt modes (**Flows**, **Industrial / PLC**, **Scripts & Globals**, **Troubleshoot**) and one-click starter prompts.
+Integrated **AI Chat** panel switching between **Flows**, **Industrial / PLC**, **Scripts & Globals**, and **Troubleshoot** prompt modes.
 
 <p align="center">
-  <img src="docs/screenshots/04-ai-assistant.png" alt="NodeSyntaX AI Flow Assistant Panel" width="100%" />
+  <img src="docs/screenshots/04-ai-assistant.gif" alt="NodeSyntaX AI Flow Assistant Animated Demo" width="100%" />
 </p>
 
 ### 5. Live Operator Dashboard
-Real-time telemetry screen with gauge warning state (`39.6 °C`), live multi-point trend chart, alert status readout, trigger button, and toggle switch.
+Clicking **Sample Sensor Now** and toggling **Auto Cooling Fan** to update the real-time gauge, warning alert text, and live multi-point trend chart.
 
 <p align="center">
-  <img src="docs/screenshots/05-dashboard.png" alt="NodeSyntaX Live Operator Dashboard" width="100%" />
+  <img src="docs/screenshots/05-dashboard.gif" alt="NodeSyntaX Live Operator Dashboard Animated Demo" width="100%" />
 </p>
 
 ### 6. Drag-and-Drop Dashboard Layout Editor
-Customize groups, column spans, widget sizing, and variable bindings visually inside **Edit Dashboard Layout**.
+Opening widget properties, switching between **Elements** and **Layout & Groups**, and browsing dashboard controls inside **Edit Dashboard Layout**.
 
 <p align="center">
-  <img src="docs/screenshots/06-dashboard-editor.png" alt="NodeSyntaX Drag-and-Drop Dashboard Layout Editor" width="100%" />
+  <img src="docs/screenshots/06-dashboard-editor.gif" alt="NodeSyntaX Dashboard Layout Editor Animated Demo" width="100%" />
 </p>
 
 ---
@@ -224,7 +224,7 @@ npm install oracledb odbc
 ```text
 .
 ├── docs/
-│   ├── screenshots/               # Actual app PNG screenshots + hero banner
+│   ├── screenshots/               # Animated GIFs + actual app PNG screenshots
 │   └── GITHUB_PROFILE_CONTENT.md  # Ready-to-copy repo description, topics & release notes
 ├── NodeSyntaX/                    # Runtime workspace folder (flows/context/media/optional nodes)
 ├── server.ts                      # Express + WebSocket + Vite entry point
