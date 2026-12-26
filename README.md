@@ -253,24 +253,7 @@ npm install oracledb odbc
 └── package.json
 ```
 
----
-
-## Before Publishing to GitHub
-
-1. **Add runtime folders to `.gitignore`** if you don't want local flow data or optional installed node packages pushed:
-   ```gitignore
-   NodeSyntaX/data/
-   NodeSyntaX/nodes/node_modules/
-   ```
-2. **Choose your license** (see below) and add a `LICENSE` file.
-
----
 
 ## License
 
-Choose the license that fits your goal and add a `LICENSE` file in the repository root:
-
-- **Commercial / Selling under your copyright:** Use **All Rights Reserved (Proprietary)** with your copyright notice (e.g., `Copyright (c) 2026 <Your Name / Company>. All rights reserved.`) and distribute either via private repository or a commercial license agreement.
-- **Open source:** Use a standard open-source license such as **MIT** or **Apache-2.0**.
-
-*(Direct runtime dependencies in `package.json` use permissive licenses such as MIT, ISC, BSD, and Apache-2.0 — review any optional drivers you bundle before commercial redistribution.)*
+MIT License
