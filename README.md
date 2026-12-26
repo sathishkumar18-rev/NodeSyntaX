@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/banner.svg" alt="NodeSyntaX — Visual Flow IDE & Industrial Automation Runtime" width="100%" />
+  <img src="docs/screenshots/banner.png" alt="NodeSyntaX — Visual Flow IDE & Industrial Automation Runtime" width="100%" />
 </p>
 
 <p align="center">
@@ -252,7 +252,6 @@ npm install oracledb odbc
 ├── .env.example                   # Environment variable template
 └── package.json
 ```
-
 
 ## License
 
