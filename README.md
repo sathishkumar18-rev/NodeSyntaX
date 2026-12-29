@@ -294,24 +294,9 @@ npm install oracledb odbc
 ├── .env.example                   # Environment variable template
 └── package.json
 ```
-
----
-
-## Before Publishing to GitHub
-
-1. **Protect local runtime files** — ensure these lines are in `.gitignore`:
-   ```gitignore
-   NodeSyntaX/data/
-   NodeSyntaX/nodes/node_modules/
-   ```
-2. **Never commit `.env`** — only `.env.example` should be pushed.
-3. **Add a `LICENSE` file** that matches your distribution goal.
-
----
-
 ## License
 
-Choose the license that fits your goal and add a `LICENSE` file in the repository root:
+MIT License
 
 - **Commercial / Selling under your copyright:** Use **All Rights Reserved (Proprietary)** with your copyright notice (e.g., `Copyright (c) 2026 sathishkumar18-rev. All rights reserved.`).
 - **Open source:** Use a standard open-source license such as **MIT** or **Apache-2.0**.
