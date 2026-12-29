@@ -1,0 +1,433 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* Classic Dark (Default — matches reference UI) */
+  :root,
+  [data-theme="classic-dark"] {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --wf-bg: #030304;
+    --wf-panel: #070708;
+    --wf-surface: #111316;
+    --wf-surface-subtle: #0c0d10;
+    --wf-input-bg: #050607;
+    --wf-border: #24272d;
+    --wf-border-strong: #3c424d;
+    --wf-text: #f3f4f6;
+    --wf-text-muted: #9ca3af;
+    --wf-text-subtle: #6b7280;
+    --wf-grid-minor: #15171b;
+    --wf-grid-major: #20232a;
+    --wf-accent: #3b82f6;
+    --wf-accent-hover: #2563eb;
+    --wf-terminal: #60a5fa;
+    --wf-terminal-glow: rgba(96, 165, 250, 0.28);
+    --wf-wire: #8b949e;
+    --wf-wire-active: #60a5fa;
+    --wf-wire-selected: #f59e0b;
+    --wf-node-bg: #121418;
+    --wf-node-border: #2f3540;
+    --wf-node-divider: #2d323b;
+  }
+
+  /* Graphite Dark */
+  [data-theme="graphite"] {
+    --wf-bg: #141820;
+    --wf-panel: #191e27;
+    --wf-surface: #202632;
+    --wf-surface-subtle: #1b202b;
+    --wf-input-bg: #12161d;
+    --wf-border: #2e3645;
+    --wf-border-strong: #465166;
+    --wf-text: #eef1f5;
+    --wf-text-muted: #a6b0c0;
+    --wf-text-subtle: #78849a;
+    --wf-grid-minor: #1e2430;
+    --wf-grid-major: #2a3242;
+    --wf-accent: #3b82f6;
+    --wf-accent-hover: #2563eb;
+    --wf-terminal: #60a5fa;
+    --wf-terminal-glow: rgba(96, 165, 250, 0.25);
+    --wf-wire: #94a3b8;
+    --wf-wire-active: #60a5fa;
+    --wf-wire-selected: #fbbf24;
+    --wf-node-bg: #1b202a;
+    --wf-node-border: #3a4457;
+    --wf-node-divider: #323b4d;
+  }
+
+  /* Light Mode */
+  [data-theme="light"] {
+    --wf-bg: #f3f4f6;
+    --wf-panel: #ffffff;
+    --wf-surface: #ffffff;
+    --wf-surface-subtle: #f7f8fa;
+    --wf-input-bg: #f9fafb;
+    --wf-border: #d8dce3;
+    --wf-border-strong: #b8c0cc;
+    --wf-text: #111827;
+    --wf-text-muted: #4b5563;
+    --wf-text-subtle: #6b7280;
+    --wf-grid-minor: #e5e7eb;
+    --wf-grid-major: #d5d9e0;
+    --wf-accent: #2563eb;
+    --wf-accent-hover: #1d4ed8;
+    --wf-terminal: #2563eb;
+    --wf-terminal-glow: rgba(37, 99, 235, 0.22);
+    --wf-wire: #4b5563;
+    --wf-wire-active: #2563eb;
+    --wf-wire-selected: #d97706;
+    --wf-node-bg: #ffffff;
+    --wf-node-border: #c5cbd6;
+    --wf-node-divider: #d8dce3;
+  }
+
+  /* Total.js-inspired Card Mode overrides (when dark theme active) */
+  [data-ui-mode="card"][data-theme="graphite"] {
+    --wf-bg: #1e1e1e;
+    --wf-panel: #252526;
+    --wf-surface: #2d2d30;
+    --wf-surface-subtle: #252526;
+    --wf-input-bg: #1b1b1c;
+    --wf-border: #333336;
+    --wf-border-strong: #46464a;
+    --wf-grid-minor: #262628;
+    --wf-grid-major: #303034;
+    --wf-wire: #8b919a;
+    --wf-wire-active: #60a5fa;
+    --wf-wire-selected: #4ea1ff;
+    --wf-node-bg: #2b2b2e;
+    --wf-node-border: #3e3e42;
+    --wf-node-divider: #3a3a3f;
+  }
+
+  /* Dark Graphite (Black canvas + Card design) */
+  [data-theme="dark-graphite"] {
+    --wf-bg: #050506;
+    --wf-panel: #0c0c0e;
+    --wf-surface: #16161a;
+    --wf-surface-subtle: #0f0f12;
+    --wf-input-bg: #08080a;
+    --wf-border: #232328;
+    --wf-border-strong: #36363e;
+    --wf-text: #f3f4f6;
+    --wf-text-muted: #9ca3af;
+    --wf-text-subtle: #6b7280;
+    --wf-grid-minor: #121215;
+    --wf-grid-major: #1c1c21;
+    --wf-accent: #3b82f6;
+    --wf-accent-hover: #2563eb;
+    --wf-terminal: #60a5fa;
+    --wf-terminal-glow: rgba(96, 165, 250, 0.26);
+    --wf-wire: #6f7680;
+    --wf-wire-active: #60a5fa;
+    --wf-wire-selected: #4ea1ff;
+    --wf-node-bg: #151518;
+    --wf-node-border: #2a2a31;
+    --wf-node-divider: #26262c;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--wf-bg);
+    color: var(--wf-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Crisp technical line grid matching the reference IDE */
+.wf-canvas-grid {
+  background-color: var(--wf-bg);
+  background-image:
+    linear-gradient(to right, var(--wf-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--wf-grid-minor) 1px, transparent 1px);
+}
+
+.wf-canvas-dots {
+  background-color: var(--wf-bg);
+  background-image: radial-gradient(circle, var(--wf-grid-major) 1px, transparent 1px);
+}
+
+.wf-canvas-empty {
+  background-color: var(--wf-bg);
+  background-image: none;
+}
+
+.wf-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.wf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.wf-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--wf-border-strong);
+  border-radius: 2px;
+}
+
+.wf-node-terminal {
+  background-color: var(--wf-terminal);
+  box-shadow: none;
+}
+
+.wf-wire-glow {
+  filter: drop-shadow(0 0 2px var(--wf-terminal-glow));
+}
+
+.wf-wire-running {
+  stroke-dasharray: 8 6;
+  animation: wf-dash 0.9s linear infinite;
+  filter: none;
+}
+
+.wf-wire-pulse {
+  stroke-dasharray: 8 6;
+  animation: wf-dash 0.55s linear infinite;
+  filter: drop-shadow(0 0 4px var(--wf-terminal-glow));
+}
+
+@keyframes wf-dash {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.wf-wire-error {
+  stroke-dasharray: 7 7;
+  animation: wf-error-dash 0.65s linear infinite, wf-error-pulse 1.3s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.78));
+}
+
+@keyframes wf-error-dash {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes wf-error-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.wf-server-down-blink {
+  animation: wf-server-text-blink 1.35s ease-in-out infinite;
+}
+
+@keyframes wf-server-text-blink {
+  0%, 100% {
+    color: #ef4444;
+    text-shadow: 0 0 4px rgba(239, 68, 68, 0.35);
+  }
+  50% {
+    color: #f87171;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+  }
+}
+
+[data-theme='light'] .wf-server-down-blink {
+  animation: wf-server-text-blink-light 1.35s ease-in-out infinite;
+}
+
+@keyframes wf-server-text-blink-light {
+  0%, 100% {
+    color: #b91c1c;
+  }
+  50% {
+    color: #ef4444;
+  }
+}
+
+.wf-server-running-text {
+  color: #34d399;
+  text-shadow: none;
+}
+
+@keyframes wf-server-running-glow {
+  0%, 100% {
+    color: #10b981;
+  }
+  50% {
+    color: #34d399;
+  }
+}
+
+[data-theme='light'] .wf-server-running-text {
+  color: #059669;
+  text-shadow: none;
+}
+
+@keyframes wf-server-running-glow-light {
+  0%, 100% {
+    color: #047857;
+  }
+  50% {
+    color: #059669;
+  }
+}
+
+.wf-server-running-dot {
+  background-color: #10b981;
+  box-shadow: none;
+}
+
+@keyframes wf-server-dot-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+[data-theme='light'] .wf-server-running-dot {
+  background-color: #059669;
+  box-shadow: none;
+}
+
+.wf-node-blink-green {
+  border: 2px solid var(--wf-terminal);
+  box-shadow: 0 0 8px var(--wf-terminal-glow);
+  animation: wf-node-blink 300ms ease-out forwards;
+}
+
+@keyframes wf-node-blink {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.wf-loader-condensed {
+  font-family: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+}
+
+.wf-loader-title {
+  animation: wf-loader-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes wf-loader-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.wf-nr-progress-track {
+  position: relative;
+  height: 15px;
+  border-radius: 0;
+  background-color: #0e1318;
+  overflow: hidden;
+}
+
+.wf-nr-progress-fill {
+  height: 100%;
+  border-radius: 0;
+  background-color: var(--wf-terminal);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* VS Code Dark+ / Light+ syntax highlighting palette */
+.wf-code-surface {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  border-color: #333333;
+}
+.wf-code-gutter {
+  background-color: #1e1e1e;
+  color: #858585;
+  border-color: #2d2d2d;
+}
+.wf-tok-kw { color: #569cd6; }
+.wf-tok-ctrl { color: #c586c0; }
+.wf-tok-str { color: #ce9178; }
+.wf-tok-cmt { color: #6a9955; font-style: italic; }
+.wf-tok-num { color: #b5cea8; }
+.wf-tok-fn { color: #dcdcaa; }
+.wf-tok-type { color: #4ec9b0; }
+.wf-tok-var { color: #9cdcfe; }
+.wf-tok-key { color: #9cdcfe; }
+.wf-tok-op { color: #d4d4d4; }
+.wf-tok-tag { color: #569cd6; }
+
+[data-theme='light'] .wf-code-surface {
+  background-color: #ffffff;
+  color: #1f2937;
+  border-color: #d1d5db;
+}
+[data-theme='light'] .wf-code-gutter {
+  background-color: #f8fafc;
+  color: #6b7280;
+  border-color: #e5e7eb;
+}
+[data-theme='light'] .wf-tok-kw { color: #0000ff; }
+[data-theme='light'] .wf-tok-ctrl { color: #af00db; }
+[data-theme='light'] .wf-tok-str { color: #a31515; }
+[data-theme='light'] .wf-tok-cmt { color: #008000; font-style: italic; }
+[data-theme='light'] .wf-tok-num { color: #098658; }
+[data-theme='light'] .wf-tok-fn { color: #795e26; }
+[data-theme='light'] .wf-tok-type { color: #267f99; }
+[data-theme='light'] .wf-tok-var { color: #001080; }
+[data-theme='light'] .wf-tok-key { color: #0451a5; }
+[data-theme='light'] .wf-tok-op { color: #1f2937; }
+[data-theme='light'] .wf-tok-tag { color: #800000; }
+
+/* Rounded two-tone node tile shadow (reference design for Classic Dark & Light) */
+[data-theme='classic-dark'] .wf-node-tile-shadow {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.52), 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='light'] .wf-node-tile-shadow {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.20), 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.wf-node-tile-selected {
+  outline: 2px solid var(--wf-terminal);
+  outline-offset: 0px;
+  box-shadow: 0 0 14px var(--wf-terminal-glow), 0 3px 8px rgba(0, 0, 0, 0.45) !important;
+}
+
+.wf-node-tile-selected-error {
+  outline: 2px solid #ef4444;
+  outline-offset: 0px;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.6), 0 3px 8px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Balanced slightly-dim matte tile finish in Classic Dark theme only */
+[data-theme='classic-dark'] .wf-node-color-bg {
+  box-shadow: inset 0 0 0 999px rgba(10, 12, 16, 0.12);
+  filter: saturate(0.88);
+  color: #f3f4f6 !important;
+}
+
+
+
+
+
