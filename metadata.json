@@ -1,6 +1,0 @@
-{
-  "name": "WireForge",
-  "description": "A Node-RED compatible visual flow-based programming IDE with live server execution, built-in core nodes, dashboard widgets, and npm node package support.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
