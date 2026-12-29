@@ -1,0 +1,353 @@
+{
+  "title": "Operations Hub",
+  "subtitle": "Real-time operational summary from your connected flows",
+  "maxWidth": "full",
+  "defaultColumns": 3,
+  "gap": "tight",
+  "showTimestamps": true,
+  "showSidebar": true,
+  "groups": [
+    {
+      "id": "grp_ops_kpis_88x5",
+      "title": "Overview",
+      "order": 0,
+      "columns": 4,
+      "collapsed": false
+    },
+    {
+      "id": "grp_ops_overview_88x5",
+      "title": "Analytics & Monitoring",
+      "order": 1,
+      "columns": 3,
+      "collapsed": false
+    },
+    {
+      "id": "grp_ops_events_88x5",
+      "title": "Alerts & Timeline",
+      "order": 2,
+      "columns": 3,
+      "collapsed": false
+    }
+  ],
+  "widgets": {
+    "n_ui_gauge": {
+      "nodeId": "n_ui_gauge",
+      "colSpan": 1,
+      "rowHeight": "normal",
+      "hidden": true,
+      "deleted": false,
+      "order": 0
+    },
+    "n_ui_chart": {
+      "nodeId": "n_ui_chart",
+      "colSpan": 2,
+      "rowHeight": "normal",
+      "hidden": true,
+      "deleted": false,
+      "order": 1
+    },
+    "n_ui_status": {
+      "nodeId": "n_ui_status",
+      "colSpan": 1,
+      "rowHeight": "normal",
+      "hidden": true,
+      "deleted": false,
+      "order": 2
+    },
+    "n_ui_btn": {
+      "nodeId": "n_ui_btn",
+      "colSpan": 1,
+      "rowHeight": "normal",
+      "hidden": true,
+      "deleted": false,
+      "order": 3
+    },
+    "n_ui_sw": {
+      "nodeId": "n_ui_sw",
+      "colSpan": 1,
+      "rowHeight": "normal",
+      "hidden": true,
+      "deleted": false,
+      "order": 4
+    }
+  },
+  "elements": [
+    {
+      "id": "el_kpi_54f3f7",
+      "type": "kpi",
+      "title": "Active Nodes",
+      "groupId": "grp_ops_kpis_88x5",
+      "order": 0,
+      "colSpan": 1,
+      "rowHeight": "compact",
+      "accentColor": "#3b82f6",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "staticValue": "34",
+        "inputType": "text",
+        "trend": "3 flows",
+        "trendDir": "up",
+        "subtitle": "running live"
+      }
+    },
+    {
+      "id": "el_kpi_db0d47",
+      "type": "kpi",
+      "title": "Active Alerts",
+      "groupId": "grp_ops_kpis_88x5",
+      "order": 1,
+      "colSpan": 1,
+      "rowHeight": "compact",
+      "accentColor": "#ef4444",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "staticValue": "1",
+        "inputType": "text",
+        "trend": "1 error",
+        "trendDir": "down",
+        "subtitle": "in debug log"
+      }
+    },
+    {
+      "id": "el_kpi_eab4c8",
+      "type": "kpi",
+      "title": "Recent Events",
+      "groupId": "grp_ops_kpis_88x5",
+      "order": 2,
+      "colSpan": 1,
+      "rowHeight": "compact",
+      "accentColor": "#f59e0b",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "staticValue": "3",
+        "inputType": "text",
+        "trend": "0 timers",
+        "trendDir": "up",
+        "subtitle": "tracked"
+      }
+    },
+    {
+      "id": "el_kpi_81cc1d",
+      "type": "kpi",
+      "title": "Live Reading",
+      "groupId": "grp_ops_kpis_88x5",
+      "order": 3,
+      "colSpan": 1,
+      "rowHeight": "compact",
+      "accentColor": "#8b5cf6",
+      "hidden": false,
+      "binding": {
+        "source": "widget",
+        "key": "n_ui_gauge"
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "unit": "°C",
+        "decimals": 1,
+        "staticValue": "40.2",
+        "inputType": "text",
+        "trend": "Room Temperature",
+        "trendDir": "up",
+        "subtitle": ""
+      }
+    },
+    {
+      "id": "el_chart_596054",
+      "type": "chart",
+      "title": "Temperature Trend",
+      "groupId": "grp_ops_overview_88x5",
+      "order": 0,
+      "colSpan": 1,
+      "rowHeight": "tall",
+      "accentColor": "#7c5cff",
+      "hidden": false,
+      "binding": {
+        "source": "widget",
+        "key": "n_ui_chart"
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "unit": "",
+        "decimals": 1,
+        "inputType": "text"
+      }
+    },
+    {
+      "id": "el_donut_385558",
+      "type": "donut",
+      "title": "Node Distribution",
+      "groupId": "grp_ops_overview_88x5",
+      "order": 1,
+      "colSpan": 1,
+      "rowHeight": "tall",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "inputType": "text",
+        "sampleDataText": "[\n  {\n    \"label\": \"Control & Debug\",\n    \"value\": 13,\n    \"color\": \"#ef4444\"\n  },\n  {\n    \"label\": \"Logic\",\n    \"value\": 7,\n    \"color\": \"#f97316\"\n  },\n  {\n    \"label\": \"Dashboard UI\",\n    \"value\": 5,\n    \"color\": \"#6366f1\"\n  },\n  {\n    \"label\": \"Network\",\n    \"value\": 4,\n    \"color\": \"#3b82f6\"\n  },\n  {\n    \"label\": \"Integrations\",\n    \"value\": 5,\n    \"color\": \"#22c55e\"\n  }\n]",
+        "subtitle": "Total"
+      }
+    },
+    {
+      "id": "el_map_f0e9dd",
+      "type": "map",
+      "title": "Live Event Map",
+      "groupId": "grp_ops_overview_88x5",
+      "order": 2,
+      "colSpan": 1,
+      "rowHeight": "tall",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "inputType": "text",
+        "sampleDataText": "[\n  {\n    \"label\": \"US East · MQTT Broker\",\n    \"lat\": 39,\n    \"lng\": -77.5,\n    \"count\": 14,\n    \"severity\": \"high\"\n  },\n  {\n    \"label\": \"EU Central · PLC Gateway\",\n    \"lat\": 50.1,\n    \"lng\": 8.6,\n    \"count\": 8,\n    \"severity\": \"info\"\n  },\n  {\n    \"label\": \"Asia NE · Edge Collector\",\n    \"lat\": 35.6,\n    \"lng\": 139.7,\n    \"count\": 6,\n    \"severity\": \"low\"\n  },\n  {\n    \"label\": \"India South · Telemetry Hub\",\n    \"lat\": 13,\n    \"lng\": 80.2,\n    \"count\": 10,\n    \"severity\": \"medium\"\n  }\n]"
+      }
+    },
+    {
+      "id": "el_alerts_c346da",
+      "type": "alerts",
+      "title": "Recent Alerts",
+      "groupId": "grp_ops_events_88x5",
+      "order": 0,
+      "colSpan": 1,
+      "rowHeight": "tall",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "inputType": "text",
+        "sampleDataText": "[\n  {\n    \"id\": \"1\",\n    \"title\": \"High Temperature Warning\",\n    \"subtitle\": \"40.2 °C on sensors/room-1\",\n    \"time\": \"11:40 AM\",\n    \"severity\": \"high\"\n  },\n  {\n    \"id\": \"2\",\n    \"title\": \"MQTT Connection Reset\",\n    \"subtitle\": \"Reconnected to broker endpoint\",\n    \"time\": \"11:28 AM\",\n    \"severity\": \"medium\"\n  },\n  {\n    \"id\": \"3\",\n    \"title\": \"Scheduled Telemetry Sync\",\n    \"subtitle\": \"34 nodes reporting healthy\",\n    \"time\": \"11:15 AM\",\n    \"severity\": \"info\"\n  }\n]"
+      }
+    },
+    {
+      "id": "el_ranked_bars_3c0a04",
+      "type": "ranked_bars",
+      "title": "Top Connected Nodes",
+      "groupId": "grp_ops_events_88x5",
+      "order": 1,
+      "colSpan": 1,
+      "rowHeight": "tall",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "inputType": "text",
+        "sampleDataText": "[\n  {\n    \"name\": \"SIMULATE TEMP\",\n    \"value\": 4,\n    \"color\": \"#ef4444\"\n  },\n  {\n    \"name\": \"SWITCH THRESHOLD\",\n    \"value\": 2,\n    \"color\": \"#f59e0b\"\n  },\n  {\n    \"name\": \"ALERT TEXT\",\n    \"value\": 2,\n    \"color\": \"#eab308\"\n  },\n  {\n    \"name\": \"BUILD JSON REPLY\",\n    \"value\": 2,\n    \"color\": \"#22c55e\"\n  },\n  {\n    \"name\": \"INJECT 1\",\n    \"value\": 1,\n    \"color\": \"#3b82f6\"\n  }\n]"
+      }
+    },
+    {
+      "id": "el_posture_ring_8e1962",
+      "type": "posture_ring",
+      "title": "System Posture",
+      "groupId": "grp_ops_events_88x5",
+      "order": 2,
+      "colSpan": 1,
+      "rowHeight": "tall",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "staticValue": "86",
+        "buttonLabel": "View Details",
+        "inputType": "text",
+        "subtitle": "All connected flows and monitoring checks are reporting healthy telemetry.",
+        "statusLabel": "Optimal"
+      }
+    },
+    {
+      "id": "el_timeline_9fabeb",
+      "type": "timeline",
+      "title": "Events Timeline",
+      "groupId": "grp_ops_events_88x5",
+      "order": 3,
+      "colSpan": 3,
+      "rowHeight": "compact",
+      "hidden": false,
+      "binding": {
+        "source": "none",
+        "key": ""
+      },
+      "action": {
+        "writeTarget": "none",
+        "writeKey": "",
+        "triggerNodeId": ""
+      },
+      "props": {
+        "inputType": "text",
+        "sampleDataText": "[\n  {\n    \"id\": \"t1\",\n    \"time\": \"09:15 AM\",\n    \"title\": \"System Deploy\",\n    \"status\": \"Completed\",\n    \"severity\": \"low\"\n  },\n  {\n    \"id\": \"t2\",\n    \"time\": \"10:02 AM\",\n    \"title\": \"Threshold Trigger\",\n    \"status\": \"Warning logged\",\n    \"severity\": \"medium\"\n  },\n  {\n    \"id\": \"t3\",\n    \"time\": \"10:48 AM\",\n    \"title\": \"Alert Output\",\n    \"status\": \"Processed\",\n    \"severity\": \"info\"\n  },\n  {\n    \"id\": \"t4\",\n    \"time\": \"11:30 AM\",\n    \"title\": \"Health Check\",\n    \"status\": \"Optimal\",\n    \"severity\": \"low\"\n  }\n]"
+      }
+    }
+  ]
+}

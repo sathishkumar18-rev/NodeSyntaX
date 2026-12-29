@@ -1,0 +1,11 @@
+{
+  "global": {
+    "apiCalls": 1
+  },
+  "flow": {
+    "tab_telemetry": {
+      "lastTemp": 36,
+      "samples": 42
+    }
+  }
+}
