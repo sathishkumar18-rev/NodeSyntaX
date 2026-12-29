@@ -297,8 +297,3 @@ npm install oracledb odbc
 ## License
 
 MIT License
-
-- **Commercial / Selling under your copyright:** Use **All Rights Reserved (Proprietary)** with your copyright notice (e.g., `Copyright (c) 2026 sathishkumar18-rev. All rights reserved.`).
-- **Open source:** Use a standard open-source license such as **MIT** or **Apache-2.0**.
-
-*(Direct runtime dependencies in `package.json` use permissive licenses such as MIT, ISC, BSD, and Apache-2.0 — review any optional drivers you bundle before commercial redistribution.)*
